@@ -1,0 +1,1777 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pakistan Studies — Board Exam Notes</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #050508;
+        --bg2: #0a0a12;
+        --bg3: #0f0f1a;
+        --card: #0d0d18;
+        --border: #1a1a2e;
+        --neon-green: #00ff88;
+        --neon-cyan: #00e5ff;
+        --neon-purple: #bf00ff;
+        --neon-pink: #ff0080;
+        --neon-yellow: #ffee00;
+        --neon-orange: #ff6600;
+        --text: #c8d6e5;
+        --text-dim: #6a7a8a;
+        --heading: #e8f4fd;
+        --glow-green: 0 0 10px #00ff88, 0 0 30px #00ff8855;
+        --glow-cyan: 0 0 10px #00e5ff, 0 0 30px #00e5ff55;
+        --glow-purple: 0 0 10px #bf00ff, 0 0 30px #bf00ff55;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        background: var(--bg);
+        color: var(--text);
+        font-family: "Rajdhani", sans-serif;
+        font-size: 17px;
+        line-height: 1.75;
+        overflow-x: hidden;
+        min-height: 100vh;
+      }
+
+      /* SCANLINE OVERLAY */
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        background: repeating-linear-gradient(
+          0deg,
+          transparent,
+          transparent 2px,
+          rgba(0, 255, 136, 0.015) 2px,
+          rgba(0, 255, 136, 0.015) 4px
+        );
+        pointer-events: none;
+        z-index: 9999;
+      }
+
+      /* NOISE GRAIN */
+      body::after {
+        content: "";
+        position: fixed;
+        inset: 0;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+        opacity: 0.4;
+        pointer-events: none;
+        z-index: 9998;
+      }
+
+      /* HERO */
+      .hero {
+        position: relative;
+        text-align: center;
+        padding: 80px 24px 60px;
+        border-bottom: 1px solid var(--border);
+        background: radial-gradient(
+          ellipse 80% 60% at 50% 0%,
+          rgba(0, 255, 136, 0.06) 0%,
+          transparent 70%
+        );
+        overflow: hidden;
+      }
+
+      .hero-grid {
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(rgba(0, 229, 255, 0.05) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(0, 229, 255, 0.05) 1px, transparent 1px);
+        background-size: 40px 40px;
+        mask-image: radial-gradient(
+          ellipse 80% 100% at 50% 0%,
+          black 30%,
+          transparent 80%
+        );
+      }
+
+      .hero-badge {
+        display: inline-block;
+        font-family: "Share Tech Mono", monospace;
+        font-size: 11px;
+        color: var(--neon-green);
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        border: 1px solid var(--neon-green);
+        padding: 5px 14px;
+        border-radius: 2px;
+        margin-bottom: 28px;
+        box-shadow: var(--glow-green);
+        animation: pulse-glow 2.5s ease-in-out infinite;
+      }
+
+      @keyframes pulse-glow {
+        0%,
+        100% {
+          box-shadow: var(--glow-green);
+        }
+        50% {
+          box-shadow:
+            0 0 20px #00ff88,
+            0 0 60px #00ff8877;
+        }
+      }
+
+      .hero h1 {
+        font-family: "Orbitron", monospace;
+        font-weight: 900;
+        font-size: clamp(2rem, 6vw, 4rem);
+        color: var(--heading);
+        letter-spacing: 2px;
+        line-height: 1.15;
+        text-shadow: 0 0 40px rgba(0, 255, 136, 0.3);
+        margin-bottom: 8px;
+      }
+
+      .hero h1 span {
+        color: var(--neon-green);
+      }
+
+      .hero-subtitle {
+        font-family: "Share Tech Mono", monospace;
+        font-size: 13px;
+        color: var(--text-dim);
+        letter-spacing: 2px;
+        margin-bottom: 36px;
+      }
+
+      .hero-meta {
+        display: flex;
+        justify-content: center;
+        gap: 28px;
+        flex-wrap: wrap;
+      }
+
+      .hero-meta span {
+        font-family: "Share Tech Mono", monospace;
+        font-size: 12px;
+        color: var(--neon-cyan);
+        border: 1px solid rgba(0, 229, 255, 0.3);
+        padding: 6px 16px;
+        border-radius: 2px;
+        background: rgba(0, 229, 255, 0.04);
+      }
+
+      /* CREDIT */
+      .credit-bar {
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(191, 0, 255, 0.12),
+          transparent
+        );
+        border-top: 1px solid rgba(191, 0, 255, 0.3);
+        border-bottom: 1px solid rgba(191, 0, 255, 0.3);
+        text-align: center;
+        padding: 14px 24px;
+        font-family: "Share Tech Mono", monospace;
+        font-size: 13px;
+        color: var(--neon-purple);
+        letter-spacing: 2px;
+        text-shadow: var(--glow-purple);
+      }
+
+      /* NAV */
+      .nav-wrapper {
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        background: rgba(5, 5, 8, 0.92);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--border);
+        padding: 0 24px;
+        overflow-x: auto;
+        scrollbar-width: none;
+      }
+      .nav-wrapper::-webkit-scrollbar {
+        display: none;
+      }
+
+      .nav-inner {
+        display: flex;
+        gap: 4px;
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 10px 0;
+        min-width: max-content;
+      }
+
+      .nav-btn {
+        font-family: "Share Tech Mono", monospace;
+        font-size: 11px;
+        letter-spacing: 1px;
+        color: var(--text-dim);
+        background: transparent;
+        border: 1px solid transparent;
+        padding: 7px 14px;
+        border-radius: 2px;
+        cursor: pointer;
+        white-space: nowrap;
+        transition: all 0.2s;
+        text-decoration: none;
+        display: block;
+      }
+
+      .nav-btn:hover,
+      .nav-btn.active {
+        color: var(--neon-green);
+        border-color: rgba(0, 255, 136, 0.4);
+        background: rgba(0, 255, 136, 0.06);
+        text-shadow: 0 0 10px var(--neon-green);
+      }
+
+      /* MAIN LAYOUT */
+      .container {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 48px 24px 80px;
+      }
+
+      /* QUESTION SECTION */
+      .q-section {
+        margin-bottom: 72px;
+        animation: fadeUp 0.5s ease both;
+      }
+
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(24px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .q-header {
+        display: flex;
+        align-items: flex-start;
+        gap: 20px;
+        margin-bottom: 20px;
+        padding-bottom: 20px;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .q-number {
+        flex-shrink: 0;
+        font-family: "Orbitron", monospace;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 2px;
+        padding: 8px 14px;
+        border-radius: 2px;
+        margin-top: 4px;
+      }
+
+      .q1 .q-number {
+        background: rgba(0, 255, 136, 0.12);
+        color: var(--neon-green);
+        border: 1px solid rgba(0, 255, 136, 0.4);
+        box-shadow: var(--glow-green);
+      }
+      .q2 .q-number {
+        background: rgba(0, 229, 255, 0.12);
+        color: var(--neon-cyan);
+        border: 1px solid rgba(0, 229, 255, 0.4);
+        box-shadow: var(--glow-cyan);
+      }
+      .q3 .q-number {
+        background: rgba(191, 0, 255, 0.12);
+        color: var(--neon-purple);
+        border: 1px solid rgba(191, 0, 255, 0.4);
+        box-shadow: var(--glow-purple);
+      }
+      .q4 .q-number {
+        background: rgba(255, 238, 0, 0.1);
+        color: var(--neon-yellow);
+        border: 1px solid rgba(255, 238, 0, 0.4);
+        box-shadow:
+          0 0 10px #ffee00,
+          0 0 30px #ffee0055;
+      }
+      .q5 .q-number {
+        background: rgba(255, 102, 0, 0.1);
+        color: var(--neon-orange);
+        border: 1px solid rgba(255, 102, 0, 0.4);
+        box-shadow:
+          0 0 10px #ff6600,
+          0 0 30px #ff660055;
+      }
+      .q6 .q-number {
+        background: rgba(255, 0, 128, 0.1);
+        color: var(--neon-pink);
+        border: 1px solid rgba(255, 0, 128, 0.4);
+        box-shadow:
+          0 0 10px #ff0080,
+          0 0 30px #ff008055;
+      }
+
+      .q-title-block {
+        flex: 1;
+      }
+
+      .q-title {
+        font-family: "Orbitron", monospace;
+        font-weight: 700;
+        font-size: clamp(1rem, 2.5vw, 1.3rem);
+        color: var(--heading);
+        line-height: 1.3;
+        margin-bottom: 10px;
+      }
+
+      .q-prompt {
+        font-style: italic;
+        color: var(--text-dim);
+        font-size: 14px;
+        line-height: 1.6;
+        font-family: "Share Tech Mono", monospace;
+        letter-spacing: 0.5px;
+      }
+
+      /* INTRO / CONCLUSION */
+      .intro-block,
+      .conclusion-block {
+        position: relative;
+        padding: 20px 24px;
+        margin-bottom: 28px;
+        border-radius: 3px;
+        font-size: 15px;
+        font-style: italic;
+        color: var(--text-dim);
+        background: var(--bg3);
+      }
+
+      .intro-block {
+        border-left: 3px solid var(--neon-green);
+      }
+      .q2 .intro-block,
+      .q2 .conclusion-block {
+        border-left-color: var(--neon-cyan);
+      }
+      .q3 .intro-block,
+      .q3 .conclusion-block {
+        border-left-color: var(--neon-purple);
+      }
+      .q4 .intro-block,
+      .q4 .conclusion-block {
+        border-left-color: var(--neon-yellow);
+      }
+      .q5 .intro-block,
+      .q5 .conclusion-block {
+        border-left-color: var(--neon-orange);
+      }
+      .q6 .intro-block,
+      .q6 .conclusion-block {
+        border-left-color: var(--neon-pink);
+      }
+
+      .block-label {
+        font-family: "Share Tech Mono", monospace;
+        font-size: 10px;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        margin-bottom: 8px;
+        opacity: 0.6;
+      }
+
+      /* POINTS GRID */
+      .points-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(min(100%, 480px), 1fr));
+        gap: 16px;
+        margin-bottom: 28px;
+      }
+
+      .point-card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 4px;
+        padding: 20px 22px;
+        position: relative;
+        overflow: hidden;
+        transition:
+          border-color 0.25s,
+          background 0.25s;
+      }
+
+      .point-card:hover {
+        background: #10101e;
+      }
+
+      .q1 .point-card:hover {
+        border-color: rgba(0, 255, 136, 0.4);
+      }
+      .q2 .point-card:hover {
+        border-color: rgba(0, 229, 255, 0.4);
+      }
+      .q3 .point-card:hover {
+        border-color: rgba(191, 0, 255, 0.4);
+      }
+      .q4 .point-card:hover {
+        border-color: rgba(255, 238, 0, 0.4);
+      }
+      .q5 .point-card:hover {
+        border-color: rgba(255, 102, 0, 0.4);
+      }
+      .q6 .point-card:hover {
+        border-color: rgba(255, 0, 128, 0.4);
+      }
+
+      .point-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 2px;
+        opacity: 0;
+        transition: opacity 0.25s;
+      }
+
+      .q1 .point-card::before {
+        background: linear-gradient(90deg, var(--neon-green), transparent);
+      }
+      .q2 .point-card::before {
+        background: linear-gradient(90deg, var(--neon-cyan), transparent);
+      }
+      .q3 .point-card::before {
+        background: linear-gradient(90deg, var(--neon-purple), transparent);
+      }
+      .q4 .point-card::before {
+        background: linear-gradient(90deg, var(--neon-yellow), transparent);
+      }
+      .q5 .point-card::before {
+        background: linear-gradient(90deg, var(--neon-orange), transparent);
+      }
+      .q6 .point-card::before {
+        background: linear-gradient(90deg, var(--neon-pink), transparent);
+      }
+
+      .point-card:hover::before {
+        opacity: 1;
+      }
+
+      .point-num {
+        font-family: "Orbitron", monospace;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 2px;
+        margin-bottom: 8px;
+        opacity: 0.7;
+      }
+
+      .q1 .point-num {
+        color: var(--neon-green);
+      }
+      .q2 .point-num {
+        color: var(--neon-cyan);
+      }
+      .q3 .point-num {
+        color: var(--neon-purple);
+      }
+      .q4 .point-num {
+        color: var(--neon-yellow);
+      }
+      .q5 .point-num {
+        color: var(--neon-orange);
+      }
+      .q6 .point-num {
+        color: var(--neon-pink);
+      }
+
+      .point-heading {
+        font-family: "Rajdhani", sans-serif;
+        font-weight: 700;
+        font-size: 16px;
+        color: var(--heading);
+        margin-bottom: 8px;
+      }
+
+      .point-body {
+        font-size: 14.5px;
+        color: var(--text);
+        line-height: 1.7;
+      }
+
+      /* DIVIDER */
+      .section-divider {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        margin: 64px 0 48px;
+      }
+
+      .section-divider::before,
+      .section-divider::after {
+        content: "";
+        flex: 1;
+        height: 1px;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          var(--border),
+          transparent
+        );
+      }
+
+      .divider-label {
+        font-family: "Share Tech Mono", monospace;
+        font-size: 10px;
+        letter-spacing: 4px;
+        color: var(--text-dim);
+        text-transform: uppercase;
+      }
+
+      /* QUICK REFERENCE */
+      .quick-ref {
+        margin-top: 80px;
+        padding-top: 48px;
+        border-top: 1px solid var(--border);
+      }
+
+      .quick-ref-title {
+        font-family: "Orbitron", monospace;
+        font-size: clamp(1.1rem, 3vw, 1.6rem);
+        font-weight: 900;
+        color: var(--neon-green);
+        text-shadow: var(--glow-green);
+        text-align: center;
+        margin-bottom: 8px;
+        letter-spacing: 2px;
+      }
+
+      .quick-ref-sub {
+        text-align: center;
+        font-family: "Share Tech Mono", monospace;
+        font-size: 11px;
+        color: var(--text-dim);
+        letter-spacing: 2px;
+        margin-bottom: 40px;
+      }
+
+      .ref-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+        gap: 24px;
+      }
+
+      .ref-card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 4px;
+        padding: 24px;
+        position: relative;
+      }
+
+      .ref-card-title {
+        font-family: "Orbitron", monospace;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        margin-bottom: 18px;
+        padding-bottom: 12px;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .ref-q1 .ref-card-title {
+        color: var(--neon-green);
+      }
+      .ref-q2 .ref-card-title {
+        color: var(--neon-cyan);
+      }
+      .ref-q3 .ref-card-title {
+        color: var(--neon-purple);
+      }
+      .ref-q4 .ref-card-title {
+        color: var(--neon-yellow);
+      }
+      .ref-q5 .ref-card-title {
+        color: var(--neon-orange);
+      }
+      .ref-q6 .ref-card-title {
+        color: var(--neon-pink);
+      }
+
+      .ref-list {
+        list-style: none;
+        counter-reset: ref-counter;
+      }
+
+      .ref-list li {
+        counter-increment: ref-counter;
+        display: flex;
+        align-items: baseline;
+        gap: 10px;
+        padding: 5px 0;
+        font-size: 14px;
+        color: var(--text);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+        font-weight: 600;
+      }
+
+      .ref-list li::before {
+        content: counter(ref-counter, decimal-leading-zero);
+        font-family: "Share Tech Mono", monospace;
+        font-size: 10px;
+        flex-shrink: 0;
+        opacity: 0.5;
+      }
+
+      /* FOOTER */
+      footer {
+        text-align: center;
+        padding: 32px 24px;
+        border-top: 1px solid var(--border);
+        font-family: "Share Tech Mono", monospace;
+        font-size: 11px;
+        color: var(--text-dim);
+        letter-spacing: 1.5px;
+        background: var(--bg2);
+      }
+
+      footer span {
+        color: var(--neon-purple);
+      }
+
+      /* RESPONSIVE */
+      @media (max-width: 600px) {
+        .hero {
+          padding: 56px 16px 40px;
+        }
+        .container {
+          padding: 32px 16px 60px;
+        }
+        .q-header {
+          flex-direction: column;
+          gap: 12px;
+        }
+        .q-number {
+          align-self: flex-start;
+        }
+        .points-grid {
+          grid-template-columns: 1fr;
+        }
+        .ref-grid {
+          grid-template-columns: 1fr;
+        }
+        .hero-meta {
+          gap: 10px;
+        }
+      }
+
+      @media (max-width: 400px) {
+        .hero h1 {
+          font-size: 1.6rem;
+        }
+      }
+
+      /* SCROLL ANCHOR OFFSET */
+      .scroll-anchor {
+        scroll-margin-top: 72px;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- HERO -->
+    <header class="hero">
+      <div class="hero-grid"></div>
+      <div class="hero-badge">Board Exam Preparation</div>
+      <h1>Pakistan <span>Studies</span></h1>
+      <p class="hero-subtitle">
+        Theory Exam Notes &nbsp;/&nbsp; Exam-Ready Format
+      </p>
+      <div class="hero-meta">
+        <span>6 Questions</span>
+        <span>10 Headings Each</span>
+        <span>Complete Answers</span>
+      </div>
+    </header>
+
+    <!-- CREDIT -->
+    <div class="credit-bar">
+      ✦ &nbsp; Notes curated by &nbsp;<strong>Kashish</strong>&nbsp; &nbsp;✦
+    </div>
+
+    <!-- NAV -->
+    <nav class="nav-wrapper">
+      <div class="nav-inner">
+        <a class="nav-btn" href="#q1">Q1 · Major Powers</a>
+        <a class="nav-btn" href="#q2">Q2 · Defense Mechanisms</a>
+        <a class="nav-btn" href="#q3">Q3 · Security Threats</a>
+        <a class="nav-btn" href="#q4">Q4 · Youth & Economy</a>
+        <a class="nav-btn" href="#q5">Q5 · Tourism Potential</a>
+        <a class="nav-btn" href="#q6">Q6 · Education System</a>
+        <a class="nav-btn" href="#quick-ref">Quick Reference</a>
+      </div>
+    </nav>
+
+    <!-- MAIN -->
+    <main class="container">
+      <!-- ─── Q1 ─── -->
+      <section id="q1" class="q-section q1 scroll-anchor">
+        <div class="q-header">
+          <div class="q-number">Q · 01</div>
+          <div class="q-title-block">
+            <h2 class="q-title">
+              Pakistan's Relationships with Major Powers &amp; Strategic
+              Advantages
+            </h2>
+            <p class="q-prompt">
+              How are Pakistan's relationships evolving with the world's major
+              powers, and what strategic advantages does Pakistan hold in these
+              growing partnerships?
+            </p>
+          </div>
+        </div>
+        <div class="intro-block">
+          <div class="block-label">Introduction</div>
+          Pakistan is a strategically important country located at the
+          crossroads of South Asia, Central Asia, and the Middle East. Over the
+          years, Pakistan has worked to build and improve its relationships with
+          major world powers. These partnerships are important for Pakistan's
+          economic growth, security, and global standing.
+        </div>
+        <div class="points-grid">
+          <div class="point-card">
+            <div class="point-num">POINT · 01</div>
+            <div class="point-heading">Geographical Importance</div>
+            <div class="point-body">
+              Pakistan's location gives it a unique advantage in global
+              politics. It connects South Asia, Central Asia, and the Middle
+              East in one region. This makes Pakistan an important partner for
+              any country looking to have influence in these areas.
+            </div>
+          </div>
+          <div class="point-card">
+            <div class="point-num">POINT · 02</div>
+            <div class="point-heading">Relationship with China</div>
+            <div class="point-body">
+              China is one of Pakistan's closest allies and most important
+              partners. The China-Pakistan Economic Corridor, known as CPEC, is
+              a major project that has brought billions of dollars in
+              investment. This partnership continues to grow stronger through
+              trade, infrastructure, and defence cooperation.
+            </div>
+          </div>
+          <div class="point-card">
+            <div class="point-num">POINT · 03</div>
+            <div class="point-heading">Relationship with the United States</div>
+            <div class="point-body">
+              Pakistan and the United States have had a long but complicated
+              relationship. The US has provided Pakistan with economic and
+              military aid over the decades. Although tensions have existed at
+              times, both countries continue to maintain diplomatic ties based
+              on shared interests.
+            </div>
+          </div>
+          <div class="point-card">
+            <div class="point-num">POINT · 04</div>
+            <div class="point-heading">
+              Relationship with Saudi Arabia and the Gulf States
+            </div>
+            <div class="point-body">
+              Pakistan has strong ties with Saudi Arabia and other Gulf
+              countries. Many Pakistanis work in these countries and send money
+              back home, which helps Pakistan's economy. Religious and cultural
+              bonds also make these relationships important and long-lasting.
+            </div>
+          </div>
+          <div class="point-card">
+            <div class="point-num">POINT · 05</div>
+            <div class="point-heading">Relationship with Russia</div>
+            <div class="point-body">
+              In recent years, Pakistan has been working to improve its ties
+              with Russia. Both countries have increased trade and held joint
+              military exercises. This growing relationship helps Pakistan
+              balance its foreign policy and reduces its dependence on any
+              single power.
+            </div>
+          </div>
+          <div class="point-card">
+            <div class="point-num">POINT · 06</div>
+            <div class="point-heading">Relationship with Turkey</div>
+            <div class="point-body">
+              Turkey and Pakistan share a warm friendship based on cultural,
+              historical, and religious ties. Both countries support each other
+              on international platforms. Trade and defence cooperation between
+              the two nations is also growing steadily.
+            </div>
+          </div>
+          <div class="point-card">
+            <div class="point-num">POINT · 07</div>
+            <div class="point-heading">
+              Nuclear Capability as a Strategic Asset
+            </div>
+            <div class="point-body">
+              Pakistan's status as a nuclear power gives it a strong position in
+              world affairs. It acts as a deterrent against external threats and
+              adds weight to Pakistan's voice in international discussions. This
+              capability ensures that major powers take Pakistan seriously.
+            </div>
+          </div>
+          <div class="point-card">
+            <div class="point-num">POINT · 08</div>
+            <div class="point-heading">Role in Regional Connectivity</div>
+            <div class="point-body">
+              Pakistan serves as a key link for trade routes connecting
+              different regions of Asia. Projects like CPEC help connect China
+              to the Arabian Sea through Pakistan. This role as a trade corridor
+              makes Pakistan valuable to many countries.
+            </div>
+          </div>
+          <div class="point-card">
+            <div class="point-num">POINT · 09</div>
+            <div class="point-heading">
+              Military Strength and Defence Alliances
+            </div>
+            <div class="point-body">
+              Pakistan has one of the largest and most professional armies in
+              the world. Its military cooperation with several countries gives
+              it influence and respect globally. Defence partnerships also help
+              Pakistan modernise its armed forces.
+            </div>
+          </div>
+          <div class="point-card">
+            <div class="point-num">POINT · 10</div>
+            <div class="point-heading">
+              Diplomatic Engagement and Soft Power
+            </div>
+            <div class="point-body">
+              Pakistan actively participates in international organisations such
+              as the United Nations and the Organisation of Islamic Cooperation.
+              It uses diplomacy to present its case on important issues like
+              Kashmir. Soft power through culture, sports, and diaspora also
+              helps Pakistan build goodwill abroad.
+            </div>
+          </div>
+        </div>
+        <div class="conclusion-block">
+          <div class="block-label">Conclusion</div>
+          Pakistan holds a unique position in world affairs due to its
+          geography, nuclear capability, and strong alliances. By continuing to
+          build balanced relationships with major powers, Pakistan can ensure
+          its security and economic development. A wise and consistent foreign
+          policy is key to making the most of these strategic advantages.
+        </div>
+      </section>
+
+      <div class="section-divider">
+        <span class="divider-label">next question</span>
+      </div>
+
+      <!-- ─── Q2 ─── -->
+      <section id="q2" class="q-section q2 scroll-anchor">
+        <div class="q-header">
+          <div class="q-number">Q · 02</div>
+          <div class="q-title-block">
+            <h2 class="q-title">
+              Pakistan's Defense Mechanisms During Military Conflicts
+            </h2>
+            <p class="q-prompt">
+              When Pakistan faced military conflicts with opposing nations, what
+              strategic measures and defense mechanisms did Pakistan implement
+              to safeguard its national security?
+            </p>
+          </div>
+        </div>
+        <div class="intro-block">
+          <div class="block-label">Introduction</div>
+          Throughout its history, Pakistan has faced several military conflicts
+          and security threats. In each case, Pakistan took important steps to
+          protect its borders and the safety of its people. These defense
+          measures show the country's commitment to national security and its
+          ability to respond to challenges.
+        </div>
+        <div class="points-grid">
+          <div class="point-card">
+            <div class="point-num">POINT · 01</div>
+            <div class="point-heading">Formation of a Strong Military</div>
+            <div class="point-body">
+              From the very beginning, Pakistan worked to build a capable and
+              well-organised military. The Pakistan Army, Navy, and Air Force
+              were established to defend the country on all fronts. Regular
+              training, modernisation, and discipline have kept these forces
+              ready to respond to any threat.
+            </div>
+          </div>
+          <div class="point-card">
+            <div class="point-num">POINT · 02</div>
+            <div class="point-heading">Wars with India</div>
+            <div class="point-body">
+              Pakistan fought major wars with India in 1948, 1965, and 1971. In
+              each conflict, the Pakistan military fought to defend its
+              territory and national interests. The armed forces showed great
+              courage and skill, and ceasefire agreements were eventually
+              reached through international mediation.
+            </div>
+          </div>
+          <div class="point-card">
+            <div class="point-num">POINT · 03</div>
+            <div class="point-heading">Nuclear Deterrence</div>
+            <div class="point-body">
+              One of the most important steps Pakistan took for its security was
+              developing nuclear weapons. Pakistan conducted nuclear tests and
+              established itself as a nuclear state. This capability acts as a
+              strong deterrent and prevents any enemy from considering a
+              large-scale attack.
+            </div>
+          </div>
+          <div class="point-card">
+            <div class="point-num">POINT · 04</div>
+            <div class="point-heading">Defence Alliances and Treaties</div>
+            <div class="point-body">
+              Pakistan joined military alliances such as SEATO and CENTO during
+              the Cold War era. These alliances provided Pakistan with access to
+              military equipment and support. Such partnerships helped
+              strengthen Pakistan's defence capabilities significantly.
+            </div>
+          </div>
+          <div class="point-card">
+            <div class="point-num">POINT · 05</div>
+            <div class="point-heading">Air Defence Systems</div>
+            <div class="point-body">
+              Pakistan invested in building a strong air defence network to
+              protect its airspace. The Pakistan Air Force has been equipped
+              with modern fighter jets and radar systems. During conflicts, the
+              air force played a crucial role in defending the country from
+              aerial threats.
+            </div>
+          </div>
+          <div class="point-card">
+            <div class="point-num">POINT · 06</div>
+            <div class="point-heading">Naval Defence Strategy</div>
+            <div class="point-body">
+              The Pakistan Navy has played an important role in securing the
+              country's coastline and maritime borders. It protects trade routes
+              and prevents any hostile approach from the sea. The navy has also
+              been modernised over the years to meet new challenges.
+            </div>
+          </div>
+          <div class="point-card">
+            <div class="point-num">POINT · 07</div>
+            <div class="point-heading">Counter-Terrorism Operations</div>
+            <div class="point-body">
+              In response to internal security threats, Pakistan launched major
+              military operations against terrorist groups. Operations like
+              Zarb-e-Azb were highly successful in clearing militants from
+              troubled areas. These efforts improved internal security and
+              restored peace in many regions.
+            </div>
+          </div>
+          <div class="point-card">
+            <div class="point-num">POINT · 08</div>
+            <div class="point-heading">
+              Strategic Depth and Border Management
+            </div>
+            <div class="point-body">
+              Pakistan has worked to manage its borders, especially along
+              Afghanistan, to prevent infiltration. Fencing and surveillance
+              have been used to secure the western border. Border management
+              helps stop smuggling, terrorism, and illegal movement of armed
+              groups.
+            </div>
+          </div>
+          <div class="point-card">
+            <div class="point-num">POINT · 09</div>
+            <div class="point-heading">
+              Intelligence Agencies and Internal Security
+            </div>
+            <div class="point-body">
+              Pakistan's intelligence network, including the ISI, plays a vital
+              role in identifying and countering threats. Intelligence
+              operations help prevent attacks before they can happen. This
+              internal security system works closely with the military to
+              protect the country.
+            </div>
+          </div>
+          <div class="point-card">
+            <div class="point-num">POINT · 10</div>
+            <div class="point-heading">Defence Industry and Self-Reliance</div>
+            <div class="point-body">
+              Pakistan has developed its own defence industry to reduce
+              dependence on foreign weapons. Tanks, aircraft, and weapons are
+              now manufactured locally. This self-reliance ensures that Pakistan
+              can continue to defend itself even during times of international
+              pressure.
+            </div>
+          </div>
+        </div>
+        <div class="conclusion-block">
+          <div class="block-label">Conclusion</div>
+          Pakistan has responded to military threats through a combination of
+          strong armed forces, nuclear deterrence, and strategic alliances. Its
+          defence mechanisms have evolved over time to meet both traditional and
+          modern threats. These efforts reflect Pakistan's determination to
+          protect its sovereignty and ensure the safety of its people.
+        </div>
+      </section>
+
+      <div class="section-divider">
+        <span class="divider-label">next question</span>
+      </div>
+
+      <!-- ─── Q3 ─── -->
+      <section id="q3" class="q-section q3 scroll-anchor">
+        <div class="q-header">
+          <div class="q-number">Q · 03</div>
+          <div class="q-title-block">
+            <h2 class="q-title">
+              Traditional vs Non-Traditional Security Threats in Pakistan
+            </h2>
+            <p class="q-prompt">
+              Over the past 30 years, what differences have emerged between
+              traditional security threats and non-traditional security threats
+              in Pakistan, particularly regarding national protection?
+            </p>
+          </div>
+        </div>
+        <div class="intro-block">
+          <div class="block-label">Introduction</div>
+          Security threats facing Pakistan have changed significantly over the
+          past three decades. In the past, threats mainly came from enemy armies
+          and border conflicts. Today, Pakistan also faces non-traditional
+          threats like terrorism, poverty, and climate change, which are equally
+          dangerous but harder to fight with weapons alone.
+        </div>
+        <div class="points-grid">
+          <div class="point-card">
+            <div class="point-num">POINT · 01</div>
+            <div class="point-heading">
+              Definition of Traditional Security Threats
+            </div>
+            <div class="point-body">
+              Traditional security threats refer to dangers that come from other
+              countries in the form of military attacks or border conflicts.
+              These threats involve armies, weapons, and wars between states.
+              Pakistan has historically faced such threats mainly from India and
+              along its borders.
+            </div>
+          </div>
+          <div class="point-card">
+            <div class="point-num">POINT · 02</div>
+            <div class="point-heading">
+              Definition of Non-Traditional Security Threats
+            </div>
+            <div class="point-body">
+              Non-traditional security threats are dangers that do not come from
+              enemy armies. They include terrorism, poverty, natural disasters,
+              water scarcity, and disease. These threats are often harder to
+              address because they require social and economic solutions rather
+              than military force.
+            </div>
+          </div>
+          <div class="point-card">
+            <div class="point-num">POINT · 03</div>
+            <div class="point-heading">
+              Border Conflicts as Traditional Threats
+            </div>
+            <div class="point-body">
+              Pakistan has faced border tensions with India and Afghanistan as
+              part of traditional security challenges. The Line of Control in
+              Kashmir has remained a constant area of tension. These conflicts
+              require military presence and diplomatic negotiations to manage.
+            </div>
+          </div>
+          <div class="point-card">
+            <div class="point-num">POINT · 04</div>
+            <div class="point-heading">
+              Nuclear Threat as a Traditional Concern
+            </div>
+            <div class="point-body">
+              The presence of nuclear weapons in the region has made traditional
+              threats more serious. Both Pakistan and India possess nuclear
+              weapons, which increases the risk of any conflict. Managing this
+              nuclear dimension is a key part of Pakistan's traditional security
+              strategy.
+            </div>
+          </div>
+          <div class="point-card">
+            <div class="point-num">POINT · 05</div>
+            <div class="point-heading">
+              Terrorism as a Non-Traditional Threat
+            </div>
+            <div class="point-body">
+              Over the past 30 years, terrorism has become one of Pakistan's
+              biggest security challenges. Attacks on civilians, military
+              personnel, and public places have caused great harm. Pakistan has
+              spent enormous resources on counter-terrorism operations to deal
+              with this threat.
+            </div>
+          </div>
+          <div class="point-card">
+            <div class="point-num">POINT · 06</div>
+            <div class="point-heading">Poverty and Economic Instability</div>
+            <div class="point-body">
+              Poverty and economic weakness are non-traditional threats that
+              undermine national security from within. When people are poor and
+              unemployed, they can be easily influenced by extremist groups. A
+              stable economy is therefore essential for maintaining national
+              security.
+            </div>
+          </div>
+          <div class="point-card">
+            <div class="point-num">POINT · 07</div>
+            <div class="point-heading">Water Scarcity and Climate Change</div>
+            <div class="point-body">
+              Pakistan is facing a serious water crisis, which is a growing
+              non-traditional security threat. Climate change has made floods
+              and droughts more frequent, damaging crops and displacing people.
+              These environmental issues threaten food security and social
+              stability.
+            </div>
+          </div>
+          <div class="point-card">
+            <div class="point-num">POINT · 08</div>
+            <div class="point-heading">Cybersecurity Threats</div>
+            <div class="point-body">
+              In the modern era, cyber attacks on government systems, banks, and
+              infrastructure are a new kind of threat. Enemies can now cause
+              damage without firing a single bullet by hacking into critical
+              systems. Pakistan needs to invest more in cybersecurity to protect
+              itself from these invisible attacks.
+            </div>
+          </div>
+          <div class="point-card">
+            <div class="point-num">POINT · 09</div>
+            <div class="point-heading">
+              Internal Extremism and Sectarian Violence
+            </div>
+            <div class="point-body">
+              Sectarian violence and religious extremism have been major
+              non-traditional threats in Pakistan. These divisions weaken
+              national unity and create instability. Addressing the root causes
+              of extremism through education and dialogue is essential for
+              long-term peace.
+            </div>
+          </div>
+          <div class="point-card">
+            <div class="point-num">POINT · 10</div>
+            <div class="point-heading">Difference in Response Strategies</div>
+            <div class="point-body">
+              Traditional threats are dealt with through military force,
+              diplomacy, and nuclear deterrence. Non-traditional threats require
+              education, economic development, police action, and social reform.
+              Pakistan needs both military strength and good governance to
+              address all types of security challenges effectively.
+            </div>
+          </div>
+        </div>
+        <div class="conclusion-block">
+          <div class="block-label">Conclusion</div>
+          Pakistan faces a complex mix of traditional and non-traditional
+          security threats that require different strategies and responses.
+          While the military remains essential for traditional threats, solving
+          non-traditional threats requires education, development, and strong
+          institutions. A balanced approach that addresses both types of threats
+          is crucial for Pakistan's long-term security.
+        </div>
+      </section>
+
+      <div class="section-divider">
+        <span class="divider-label">next question</span>
+      </div>
+
+      <!-- ─── Q4 ─── -->
+      <section id="q4" class="q-section q4 scroll-anchor">
+        <div class="q-header">
+          <div class="q-number">Q · 04</div>
+          <div class="q-title-block">
+            <h2 class="q-title">
+              Youth Population &amp; Economic Development in Pakistan
+            </h2>
+            <p class="q-prompt">
+              In what specific ways can Pakistan's youth population contribute
+              to economic development, and how can their active participation
+              strengthen the nation's economic future?
+            </p>
+          </div>
+        </div>
+        <div class="intro-block">
+          <div class="block-label">Introduction</div>
+          Pakistan has one of the youngest populations in the world, with a
+          large majority of its people being under the age of 30. This youth
+          population is one of Pakistan's greatest assets for economic growth
+          and development. If properly educated, trained, and given
+          opportunities, the youth can transform Pakistan's economy.
+        </div>
+        <div class="points-grid">
+          <div class="point-card">
+            <div class="point-num">POINT · 01</div>
+            <div class="point-heading">Youth as a Human Resource</div>
+            <div class="point-body">
+              A large young population means that Pakistan has a big supply of
+              workers who can contribute to the economy. This is often called a
+              demographic dividend, which means the economic benefit of having
+              more working-age people than dependents. Using this human resource
+              wisely is key to Pakistan's economic future.
+            </div>
+          </div>
+          <div class="point-card">
+            <div class="point-num">POINT · 02</div>
+            <div class="point-heading">Role of Education and Skills</div>
+            <div class="point-body">
+              For youth to contribute meaningfully, they need quality education
+              and vocational training. Educated youth can take up skilled jobs,
+              start businesses, and contribute to innovation. Investing in
+              schools, universities, and technical institutes is therefore
+              essential for economic growth.
+            </div>
+          </div>
+          <div class="point-card">
+            <div class="point-num">POINT · 03</div>
+            <div class="point-heading">Entrepreneurship and Innovation</div>
+            <div class="point-body">
+              Young people have the energy and creativity to start new
+              businesses and develop new ideas. Pakistan's growing startup
+              culture shows that youth are capable of building successful
+              companies. Supporting entrepreneurship through funding and
+              mentorship can create jobs and boost the economy.
+            </div>
+          </div>
+          <div class="point-card">
+            <div class="point-num">POINT · 04</div>
+            <div class="point-heading">Information Technology Sector</div>
+            <div class="point-body">
+              Pakistan's IT sector is largely driven by young, talented
+              professionals. Freelancing and software development have brought
+              millions of dollars in foreign income. Expanding this sector by
+              training more youth in technology can significantly increase
+              Pakistan's exports.
+            </div>
+          </div>
+          <div class="point-card">
+            <div class="point-num">POINT · 05</div>
+            <div class="point-heading">Agriculture and Rural Youth</div>
+            <div class="point-body">
+              A large number of young Pakistanis live in rural areas where
+              farming is the main source of income. Teaching modern farming
+              techniques to rural youth can increase agricultural productivity.
+              This would improve food security and raise the income of farming
+              communities.
+            </div>
+          </div>
+          <div class="point-card">
+            <div class="point-num">POINT · 06</div>
+            <div class="point-heading">Youth and the Informal Economy</div>
+            <div class="point-body">
+              Many young Pakistanis work in the informal economy without proper
+              registration or job security. Bringing them into the formal
+              economy can increase tax revenue and provide them with better
+              protections. Formalisation of youth employment is important for
+              sustainable economic development.
+            </div>
+          </div>
+          <div class="point-card">
+            <div class="point-num">POINT · 07</div>
+            <div class="point-heading">
+              Women Youth and Economic Participation
+            </div>
+            <div class="point-body">
+              Young women make up half of Pakistan's youth population but are
+              often excluded from the workforce. Encouraging and enabling young
+              women to work and start businesses can greatly boost the economy.
+              Gender inclusion in the labour market is important for full use of
+              Pakistan's human potential.
+            </div>
+          </div>
+          <div class="point-card">
+            <div class="point-num">POINT · 08</div>
+            <div class="point-heading">Technical and Vocational Training</div>
+            <div class="point-body">
+              Not every young person needs a university degree to contribute to
+              the economy. Technical and vocational education equips youth with
+              practical skills needed in construction, manufacturing, and
+              services. Expanding these programmes can reduce unemployment and
+              meet the needs of various industries.
+            </div>
+          </div>
+          <div class="point-card">
+            <div class="point-num">POINT · 09</div>
+            <div class="point-heading">
+              Youth in Public Service and Governance
+            </div>
+            <div class="point-body">
+              Young people can also contribute by entering public service and
+              working in government departments. Fresh ideas and modern thinking
+              from youth can improve how government institutions work.
+              Encouraging youth participation in governance leads to better
+              policies and more responsive leadership.
+            </div>
+          </div>
+          <div class="point-card">
+            <div class="point-num">POINT · 10</div>
+            <div class="point-heading">Remittances from Youth Abroad</div>
+            <div class="point-body">
+              Many young Pakistanis work abroad and send money back to their
+              families in Pakistan. These remittances are a major source of
+              foreign income for the country. Proper training and legal channels
+              for overseas employment can increase this income further.
+            </div>
+          </div>
+        </div>
+        <div class="conclusion-block">
+          <div class="block-label">Conclusion</div>
+          Pakistan's youth are its greatest hope for a stronger and more
+          prosperous future. By investing in education, skills, and
+          opportunities for young people, Pakistan can unlock its demographic
+          dividend. A youth that is educated, employed, and empowered will be
+          the driving force behind the country's economic development.
+        </div>
+      </section>
+
+      <div class="section-divider">
+        <span class="divider-label">next question</span>
+      </div>
+
+      <!-- ─── Q5 ─── -->
+      <section id="q5" class="q-section q5 scroll-anchor">
+        <div class="q-header">
+          <div class="q-number">Q · 05</div>
+          <div class="q-title-block">
+            <h2 class="q-title">
+              Why Pakistan Has Failed to Realize Its Tourism Potential
+            </h2>
+            <p class="q-prompt">
+              Why has Pakistan failed to fully realize its tourism potential,
+              and what structural gaps exist in enforcement of tourism standards
+              and quality certifications?
+            </p>
+          </div>
+        </div>
+        <div class="intro-block">
+          <div class="block-label">Introduction</div>
+          Pakistan is home to some of the most beautiful natural landscapes,
+          ancient historical sites, and diverse cultures in the world. Despite
+          this, the country has not been able to attract as many tourists as it
+          should. Several structural problems and gaps in policy enforcement
+          have held back the growth of Pakistan's tourism industry.
+        </div>
+        <div class="points-grid">
+          <div class="point-card">
+            <div class="point-num">POINT · 01</div>
+            <div class="point-heading">Security Concerns and Image Problem</div>
+            <div class="point-body">
+              One of the biggest reasons tourists avoid Pakistan is the
+              perception of it being unsafe. Decades of terrorism and political
+              instability have damaged Pakistan's image in the international
+              media. This negative image discourages foreign tourists from
+              considering Pakistan as a travel destination.
+            </div>
+          </div>
+          <div class="point-card">
+            <div class="point-num">POINT · 02</div>
+            <div class="point-heading">Lack of Tourism Infrastructure</div>
+            <div class="point-body">
+              Pakistan lacks the basic infrastructure needed to support large
+              numbers of tourists. Roads leading to scenic areas are often in
+              poor condition, and many tourist spots do not have proper rest
+              areas or facilities. Without good roads, hotels, and services, it
+              is difficult to attract and retain visitors.
+            </div>
+          </div>
+          <div class="point-card">
+            <div class="point-num">POINT · 03</div>
+            <div class="point-heading">Poor Quality of Accommodation</div>
+            <div class="point-body">
+              Outside of major cities, accommodation options for tourists are
+              limited and often of low quality. Many areas lack hotels that meet
+              international standards of comfort and hygiene. The absence of
+              quality certified lodging makes it hard to attract tourists who
+              expect reliable services.
+            </div>
+          </div>
+          <div class="point-card">
+            <div class="point-num">POINT · 04</div>
+            <div class="point-heading">
+              Weak Tourism Promotion and Marketing
+            </div>
+            <div class="point-body">
+              Pakistan does not invest enough in promoting its tourism
+              destinations internationally. Other countries spend large amounts
+              on advertising their attractions through media and travel
+              agencies. Pakistan's weak marketing means that many potential
+              tourists are simply unaware of what the country has to offer.
+            </div>
+          </div>
+          <div class="point-card">
+            <div class="point-num">POINT · 05</div>
+            <div class="point-heading">
+              Absence of Quality Certifications and Standards
+            </div>
+            <div class="point-body">
+              There is no strong system in Pakistan for certifying and
+              regulating tourism businesses. Hotels, tour operators, and guides
+              often operate without meeting any official standard. This lack of
+              regulation means that tourists frequently receive inconsistent and
+              unreliable services.
+            </div>
+          </div>
+          <div class="point-card">
+            <div class="point-num">POINT · 06</div>
+            <div class="point-heading">
+              Insufficient Trained Tourism Workforce
+            </div>
+            <div class="point-body">
+              A successful tourism industry requires trained guides, hospitality
+              staff, and travel professionals. Pakistan lacks enough
+              well-trained workers in these areas, especially in remote tourist
+              regions. Poor service quality leaves tourists with a negative
+              experience that discourages future visits.
+            </div>
+          </div>
+          <div class="point-card">
+            <div class="point-num">POINT · 07</div>
+            <div class="point-heading">
+              Visa Restrictions and Entry Difficulties
+            </div>
+            <div class="point-body">
+              Until recently, getting a visa to visit Pakistan was a complicated
+              and slow process for many nationalities. These restrictions made
+              it difficult for international tourists to visit the country.
+              Although Pakistan has introduced an e-visa system, more needs to
+              be done to make entry easier.
+            </div>
+          </div>
+          <div class="point-card">
+            <div class="point-num">POINT · 08</div>
+            <div class="point-heading">
+              Limited Connectivity and Transport Links
+            </div>
+            <div class="point-body">
+              Pakistan has fewer international flight connections compared to
+              neighbouring countries in the region. Limited air routes make it
+              harder for tourists from distant countries to reach Pakistan
+              easily. Expanding airline routes and improving domestic
+              connectivity is essential for tourism growth.
+            </div>
+          </div>
+          <div class="point-card">
+            <div class="point-num">POINT · 09</div>
+            <div class="point-heading">
+              Lack of Coordination Between Stakeholders
+            </div>
+            <div class="point-body">
+              Tourism development requires cooperation between the government,
+              private sector, and local communities. In Pakistan, these groups
+              often work separately without a clear shared plan. This lack of
+              coordination results in wasted resources and missed opportunities
+              for the tourism industry.
+            </div>
+          </div>
+          <div class="point-card">
+            <div class="point-num">POINT · 10</div>
+            <div class="point-heading">
+              Environmental Degradation of Tourist Sites
+            </div>
+            <div class="point-body">
+              Many of Pakistan's famous natural and historical sites suffer from
+              pollution, littering, and poor management. Sites like mountain
+              valleys and ancient ruins are damaged by the absence of proper
+              waste management systems. Without protecting these sites, their
+              appeal for tourism will continue to decline.
+            </div>
+          </div>
+        </div>
+        <div class="conclusion-block">
+          <div class="block-label">Conclusion</div>
+          Pakistan has enormous tourism potential that remains largely untapped
+          due to security issues, weak infrastructure, and poor enforcement of
+          standards. Addressing these structural gaps through investment, proper
+          regulation, and international marketing is essential. With the right
+          policies and commitment, Pakistan can become one of the top tourist
+          destinations in Asia.
+        </div>
+      </section>
+
+      <div class="section-divider">
+        <span class="divider-label">next question</span>
+      </div>
+
+      <!-- ─── Q6 ─── -->
+      <section id="q6" class="q-section q6 scroll-anchor">
+        <div class="q-header">
+          <div class="q-number">Q · 06</div>
+          <div class="q-title-block">
+            <h2 class="q-title">Education System in Pakistan</h2>
+            <p class="q-prompt">
+              What are the major challenges facing Pakistan's education system,
+              and what reforms are needed to improve the quality and
+              accessibility of education across the country?
+            </p>
+          </div>
+        </div>
+        <div class="intro-block">
+          <div class="block-label">Introduction</div>
+          Education is the foundation of any nation's progress and development.
+          Pakistan's education system, however, faces many serious challenges
+          that prevent millions of children from accessing quality learning.
+          Improving the education system is essential for Pakistan to achieve
+          sustainable development, reduce poverty, and compete in the modern
+          world.
+        </div>
+        <div class="points-grid">
+          <div class="point-card">
+            <div class="point-num">POINT · 01</div>
+            <div class="point-heading">Low Literacy Rate</div>
+            <div class="point-body">
+              Pakistan has one of the lowest literacy rates in the region, with
+              a significant portion of the adult population unable to read or
+              write. Girls and women in rural areas are especially affected by
+              limited access to education. Raising the literacy rate is the most
+              urgent priority for Pakistan's education sector.
+            </div>
+          </div>
+          <div class="point-card">
+            <div class="point-num">POINT · 02</div>
+            <div class="point-heading">Out-of-School Children</div>
+            <div class="point-body">
+              Pakistan has one of the highest numbers of out-of-school children
+              in the world, with millions of children not attending any form of
+              schooling. Poverty, child labour, and lack of nearby schools are
+              the main reasons children drop out or never enrol. Bringing these
+              children back into education is a national emergency.
+            </div>
+          </div>
+          <div class="point-card">
+            <div class="point-num">POINT · 03</div>
+            <div class="point-heading">Gender Inequality in Education</div>
+            <div class="point-body">
+              There is a significant gap between male and female enrolment
+              rates, especially in rural and tribal areas. Cultural barriers and
+              security concerns prevent many girls from attending school.
+              Closing this gender gap is essential for both social justice and
+              national development.
+            </div>
+          </div>
+          <div class="point-card">
+            <div class="point-num">POINT · 04</div>
+            <div class="point-heading">Poor Quality of Education</div>
+            <div class="point-body">
+              Even where schools exist, the quality of education is often very
+              poor due to untrained teachers, outdated curriculum, and lack of
+              learning materials. Students frequently pass exams without gaining
+              practical knowledge or critical thinking skills. Improving quality
+              is just as important as increasing enrolment.
+            </div>
+          </div>
+          <div class="point-card">
+            <div class="point-num">POINT · 05</div>
+            <div class="point-heading">Lack of Qualified Teachers</div>
+            <div class="point-body">
+              A major problem in Pakistan's schools is the shortage of trained
+              and motivated teachers, particularly in rural areas. Many teachers
+              are hired based on connections rather than merit, which harms the
+              standard of education. Proper training, fair recruitment, and
+              better pay are needed to attract quality teachers.
+            </div>
+          </div>
+          <div class="point-card">
+            <div class="point-num">POINT · 06</div>
+            <div class="point-heading">Insufficient Government Funding</div>
+            <div class="point-body">
+              Pakistan spends one of the lowest percentages of its GDP on
+              education compared to other countries in the region. This shortage
+              of funds means schools lack infrastructure, equipment, and
+              qualified staff. Increasing the education budget is essential for
+              any meaningful improvement in the system.
+            </div>
+          </div>
+          <div class="point-card">
+            <div class="point-num">POINT · 07</div>
+            <div class="point-heading">Urban-Rural Divide</div>
+            <div class="point-body">
+              There is a sharp difference in the quality and availability of
+              education between urban cities and rural areas. Children in cities
+              have access to better schools, while those in villages often
+              attend under-resourced institutions with poor facilities. Reducing
+              this divide requires targeted investment in rural education
+              infrastructure.
+            </div>
+          </div>
+          <div class="point-card">
+            <div class="point-num">POINT · 08</div>
+            <div class="point-heading">Dual Education System</div>
+            <div class="point-body">
+              Pakistan has a divided education system where elite private
+              schools and madrassas operate alongside under-funded government
+              schools. This creates different outcomes and opportunities for
+              students based on their economic background. A unified national
+              curriculum and equal standards are needed to create a fairer
+              system.
+            </div>
+          </div>
+          <div class="point-card">
+            <div class="point-num">POINT · 09</div>
+            <div class="point-heading">
+              Lack of Technical and Vocational Education
+            </div>
+            <div class="point-body">
+              Pakistan's education system places too much emphasis on academic
+              degrees and not enough on technical and vocational skills. This
+              means that many graduates are unable to find employment because
+              they lack the practical skills that industries need. Expanding
+              vocational education is crucial for reducing youth unemployment.
+            </div>
+          </div>
+          <div class="point-card">
+            <div class="point-num">POINT · 10</div>
+            <div class="point-heading">
+              Need for Educational Technology and Reform
+            </div>
+            <div class="point-body">
+              Modern education systems around the world are using technology to
+              improve learning outcomes and reach remote students. Pakistan has
+              been slow to adopt digital tools in classrooms, especially outside
+              major cities. Investing in e-learning platforms and
+              technology-based teaching methods can help transform Pakistan's
+              education system for the future.
+            </div>
+          </div>
+        </div>
+        <div class="conclusion-block">
+          <div class="block-label">Conclusion</div>
+          Pakistan's education system is in urgent need of reform and
+          investment. Tackling issues like low literacy, gender inequality, poor
+          quality, and underfunding requires a strong national commitment and
+          long-term planning. With the right policies, adequate funding, and
+          political will, Pakistan can build an education system that prepares
+          its citizens for the challenges and opportunities of the 21st century.
+        </div>
+      </section>
+
+      <!-- ─── QUICK REFERENCE ─── -->
+      <section id="quick-ref" class="quick-ref scroll-anchor">
+        <h2 class="quick-ref-title">⚡ Quick Reference</h2>
+        <p class="quick-ref-sub">Headings only — for fast memorisation</p>
+        <div class="ref-grid">
+          <div class="ref-card ref-q1">
+            <div class="ref-card-title">Q1 · Pakistan &amp; Major Powers</div>
+            <ol class="ref-list">
+              <li>Geographical Importance</li>
+              <li>Relationship with China</li>
+              <li>Relationship with the United States</li>
+              <li>Relationship with Saudi Arabia and the Gulf States</li>
+              <li>Relationship with Russia</li>
+              <li>Relationship with Turkey</li>
+              <li>Nuclear Capability as a Strategic Asset</li>
+              <li>Role in Regional Connectivity</li>
+              <li>Military Strength and Defence Alliances</li>
+              <li>Diplomatic Engagement and Soft Power</li>
+            </ol>
+          </div>
+
+          <div class="ref-card ref-q2">
+            <div class="ref-card-title">Q2 · Defense Mechanisms</div>
+            <ol class="ref-list">
+              <li>Formation of a Strong Military</li>
+              <li>Wars with India</li>
+              <li>Nuclear Deterrence</li>
+              <li>Defence Alliances and Treaties</li>
+              <li>Air Defence Systems</li>
+              <li>Naval Defence Strategy</li>
+              <li>Counter-Terrorism Operations</li>
+              <li>Strategic Depth and Border Management</li>
+              <li>Intelligence Agencies and Internal Security</li>
+              <li>Defence Industry and Self-Reliance</li>
+            </ol>
+          </div>
+
+          <div class="ref-card ref-q3">
+            <div class="ref-card-title">Q3 · Security Threats</div>
+            <ol class="ref-list">
+              <li>Definition of Traditional Security Threats</li>
+              <li>Definition of Non-Traditional Security Threats</li>
+              <li>Border Conflicts as Traditional Threats</li>
+              <li>Nuclear Threat as a Traditional Concern</li>
+              <li>Terrorism as a Non-Traditional Threat</li>
+              <li>Poverty and Economic Instability</li>
+              <li>Water Scarcity and Climate Change</li>
+              <li>Cybersecurity Threats</li>
+              <li>Internal Extremism and Sectarian Violence</li>
+              <li>Difference in Response Strategies</li>
+            </ol>
+          </div>
+
+          <div class="ref-card ref-q4">
+            <div class="ref-card-title">Q4 · Youth &amp; Economy</div>
+            <ol class="ref-list">
+              <li>Youth as a Human Resource</li>
+              <li>Role of Education and Skills</li>
+              <li>Entrepreneurship and Innovation</li>
+              <li>Information Technology Sector</li>
+              <li>Agriculture and Rural Youth</li>
+              <li>Youth and the Informal Economy</li>
+              <li>Women Youth and Economic Participation</li>
+              <li>Technical and Vocational Training</li>
+              <li>Youth in Public Service and Governance</li>
+              <li>Remittances from Youth Abroad</li>
+            </ol>
+          </div>
+
+          <div class="ref-card ref-q5">
+            <div class="ref-card-title">Q5 · Tourism Potential</div>
+            <ol class="ref-list">
+              <li>Security Concerns and Image Problem</li>
+              <li>Lack of Tourism Infrastructure</li>
+              <li>Poor Quality of Accommodation</li>
+              <li>Weak Tourism Promotion and Marketing</li>
+              <li>Absence of Quality Certifications and Standards</li>
+              <li>Insufficient Trained Tourism Workforce</li>
+              <li>Visa Restrictions and Entry Difficulties</li>
+              <li>Limited Connectivity and Transport Links</li>
+              <li>Lack of Coordination Between Stakeholders</li>
+              <li>Environmental Degradation of Tourist Sites</li>
+            </ol>
+          </div>
+
+          <div class="ref-card ref-q6">
+            <div class="ref-card-title">Q6 · Education System</div>
+            <ol class="ref-list">
+              <li>Low Literacy Rate</li>
+              <li>Out-of-School Children</li>
+              <li>Gender Inequality in Education</li>
+              <li>Poor Quality of Education</li>
+              <li>Lack of Qualified Teachers</li>
+              <li>Insufficient Government Funding</li>
+              <li>Urban-Rural Divide</li>
+              <li>Dual Education System</li>
+              <li>Lack of Technical and Vocational Education</li>
+              <li>Need for Educational Technology and Reform</li>
+            </ol>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>
+        Notes by &nbsp;<span>Kashish</span>&nbsp; · Pakistan Studies Board Exam
+        Preparation &nbsp;·&nbsp; All answers reproduced exactly from original
+        notes
+      </p>
+    </footer>
+  </body>
+</html>
